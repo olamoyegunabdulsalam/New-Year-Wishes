@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Celebration | Build Your Brand</title>
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+    
+    <!-- 32x32 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+
+    <!-- 16x16 -->
+    <link rel="icon" type="image/png" sizes="16x16" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+    
+    <!-- Android / Chrome -->
+    <link rel="manifest" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+    
+    <!-- Fallback -->
+    <link rel="shortcut icon" href="https://static.vecteezy.com/system/resources/thumbnails/072/231/814/small/festive-red-2026-numbers-hanging-with-fireworks-and-stars-vector.jpg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --heading-color: #222;
+            --transition: all 0.4s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f0f1e;
+            color: var(--light-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Confetti Container */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .new-year-text {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 107, 107, 0.7);
+            }
+
+            to {
+                text-shadow: 0 0 30px rgba(255, 209, 102, 0.9), 0 0 40px rgba(78, 205, 196, 0.6);
+            }
+        }
+
+        .hero-subtext {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ddd;
+        }
+
+        .prayer {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin: 40px 0;
+            color: var(--accent-color);
+            padding: 20px;
+            border-left: 4px solid var(--secondary-color);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 120px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+        }
+
+        /* ADDED: Current date display */
+        .current-date {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Vendors Section */
+        .vendors {
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* UPDATED: Marketing flow classes */
+        .marketing-flow {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .flow-item {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .problem-flow {
+            background-color: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .solution-flow {
+            background-color: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+        }
+
+        .benefit-flow {
+            background-color: rgba(255, 209, 102, 0.2);
+            color: #ffd166;
+        }
+
+        .vendor-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .vendor-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .vendor-card h3 {
+            margin-top: 10px;
+        }
+
+        .vendor-card p {
+            margin-bottom: 25px;
+        }
+
+        .vendor-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 209, 102, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+.website-preview {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.website-preview img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.problem-preview i {
+    font-size: 2.5rem;
+    color: #25D366;
+}
+
+.benefit-preview i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+        .overlay-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+        }
+
+        .preview-icons {
+            display: flex;
+            gap: 12px;
+            font-size: 1.4rem;
+        }
+
+        .preview-stats {
+            display: flex;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* ADDED: Social proof message */
+        .social-proof {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--accent-color);
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 209, 102, 0.2);
+        }
+        .social-proof img {
+    width: 100%;
+    max-width: 700px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.proof-text {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+
+        .cta-btn {
+            font-size: 1.2rem;
+            padding: 18px 50px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 107, 107, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #aaa;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations for scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .new-year-text {
+                font-size: 3.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-text {
+                padding-right: 0;
+            }
+
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .new-year-text {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtext {
+                font-size: 1.2rem;
+            }
+
+            .countdown-item {
+                min-width: 100px;
+                padding: 15px;
+            }
+
+            .countdown-value {
+                font-size: 2rem;
+            }
+
+            .vendor-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-item {
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .new-year-text {
+                font-size: 2.2rem;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 10px;
+            }
+
+            .countdown-value {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .cta {
+                padding: 50px 20px;
+            }
+
+            .profile-image {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="new-year-text">Happy New Year 🎉</h1>
+                <p class="hero-subtext">Wishing you success, growth, and new opportunities in the coming year</p>
+
+                <div class="prayer">
+                    “As this new year begins, may God bless the work of your hands.
+                    May every effort you make bring results, every seed you plant bring increase,
+                    and every door you knock on open with favor.
+                    May your business grow, your ideas flourish, and your consistency attract success.
+                    This year, may you not just work harder but see visible rewards. Amen.”
+                </div>
+
+                <div class="countdown">
+                    <!-- CHANGED: Updated countdown items for current date/time -->
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="date-day">01</span>
+                        <span class="countdown-label">Day</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="date-month">Jan</span>
+                        <span class="countdown-label">Month</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="date-year">2024</span>
+                        <span class="countdown-label">Year</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="time-hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="time-minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="time-seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- ADDED: Current date display -->
+                <div class="current-date" id="current-date-display">Monday, January 1, 2024</div>
+
+                <a href="#cta" class="btn">Start Your New Year Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors Section -->
+    <section class="vendors" id="vendors">
+        <div class="container">
+            <h2 class="fade-in">Stop Losing Sales on WhatsApp</h2>
+
+            <!-- ADDED: Marketing flow -->
+            <div class="marketing-flow fade-in">
+                <span class="flow-item problem-flow">Problem:</span>
+                <span class="flow-item solution-flow">Solution:</span>
+                <span class="flow-item benefit-flow">Benefit:</span>
+            </div>
+
+            <!-- UPDATED: Enhanced section description -->
+            <p class="section-description fade-in">
+                WhatsApp status expires in 24 hours, forcing you to repost daily while missing serious buyers who can't
+                find your old products.
+                <strong>The solution?</strong> A simple, professional website that works for you 24/7.
+                <strong>The benefit?</strong> One product link instead of many images, higher trust and credibility,
+                faster ordering, and more sales beyond your WhatsApp contacts.
+            </p>
+
+            <!-- UPDATED: Enhanced card content with problem-solution-benefit flow -->
+            <div class="vendor-cards">
+                <div class="vendor-card fade-in">
+                    <div class="vendor-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>The Problem</h3>
+                    <p>You post products every day on WhatsApp but your status disappears in 24 hours. Serious buyers
+                        can't find your old products, and you're constantly repeating yourself while missing sales
+                        opportunities.</p>
+                    <div class="website-preview problem-preview">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Status Expires in 24hrs</span>
+                    </div>
+                </div>
+
+                <div class="vendor-card fade-in">
+                    <div class="vendor-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>The Solution</h3>
+                    <p>A professional website that showcases all your products in one permanent place. Share a single
+                        link instead of dozens of images. Look established and trustworthy with a 24/7 online presence.
+                    </p>
+                    <div class="website-preview solution-preview">
+                        <i class="fas fa-link"></i>
+                        <span>All Products in One Link</span>
+                    </div>
+                </div>
+
+                <div class="vendor-card fade-in">
+                    <div class="vendor-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>The Benefits</h3>
+                    <p>Higher trust and credibility with customers. Faster ordering process. Sales even when you're
+                        offline. Reach beyond your WhatsApp contacts. Professional brand image that converts visitors
+                        into buyers.</p>
+                    <div class="website-preview benefit-preview">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>More Trust • More Sales</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <div class="marketing-flow fade-in">
+                    <span class="flow-item solution-flow">
+                        <i class="fas fa-user-cog"></i>
+                        Simple Admin Dashboard
+                    </span>
+                </div>
+                
+                <p class="section-description fade-in">
+                    Each vendor website comes with a <strong>simple admin dashboard</strong> where you can
+                    add products, edit prices, upload images, and manage your store no technical knowledge needed.
+                </p>
+            </div>
+        </div>
+
+        <!-- ADDED: Social proof message -->
+<div class="social-proof fade-in">
+    <p>
+        <strong>Real vendor website preview:</strong>
+        This is how products are displayed professionally clean, clear, and easy to order.
+    </p>
+
+    <img src="products-preview.png" alt="Vendor products section preview">
+
+    <p class="proof-text">
+        Smart vendors are already moving from WhatsApp-only selling to owning a website.
+    </p>
+</div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <h2 class="fade-in">Ready for a Transformative New Year?</h2>
+            <p class="cta-text fade-in">Let's build a solution that helps your brand grow in the new year. Turn your
+                business into a sales machine with a professional online presence.</p>
+        <a href="https://wa.me/2349075025164?text=Hello%20I%20would%20like%20a%20website%20for%20my%20business"
+            class="btn cta-btn" target="_blank">
+            Send a DM
+        </a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© <span id="current-year">2024</span> New Year Celebration. All rights reserved.</p>
+            <p>Designed with ❤️ by Olamoyegun Abdulsalam to help your business thrive in the new year</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ===== CHANGED: Updated countdown logic to show current date and time =====
+        function updateCurrentDateTime() {
+            const now = new Date();
+
+            // Format day with leading zero
+            const day = now.getDate().toString().padStart(2, '0');
+
+            // Month names
+            const monthNames = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ];
+            const month = monthNames[ now.getMonth() ];
+
+            // Full year
+            const year = now.getFullYear();
+
+            // Time components
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+
+            // Update the countdown display
+            document.getElementById('date-day').textContent = day;
+            document.getElementById('date-month').textContent = month;
+            document.getElementById('date-year').textContent = year;
+            document.getElementById('time-hours').textContent = hours;
+            document.getElementById('time-minutes').textContent = minutes;
+            document.getElementById('time-seconds').textContent = seconds;
+
+            // Update the full date display
+            const dayNames = [ "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ];
+            const fullMonthNames = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
+            const dayName = dayNames[ now.getDay() ];
+            const fullMonthName = fullMonthNames[ now.getMonth() ];
+            document.getElementById('current-date-display').textContent = `${dayName}, ${fullMonthName} ${day}, ${year}`;
+        }
+
+        // Initialize current date/time display
+        updateCurrentDateTime();
+        setInterval(updateCurrentDateTime, 1000);
+
+        // ===== KEPT: Animated counters for stats =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-value');
+            const speed = 200; // Lower is faster
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // ===== KEPT: Fireworks animation =====
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas dimensions
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Firework particles
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 10,
+                    y: (Math.random() - 0.5) * 10
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.velocity.y += 0.05; // Gravity
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firework {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                this.particles = [];
+                this.createParticles();
+            }
+
+            createParticles() {
+                const particleCount = 100;
+                for (let i = 0; i < particleCount; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+
+            update() {
+                this.particles = this.particles.filter(particle => particle.alpha > 0);
+                this.particles.forEach(particle => particle.update());
+            }
+
+            draw() {
+                this.particles.forEach(particle => particle.draw());
+            }
+
+            isFinished() {
+                return this.particles.length === 0;
+            }
+        }
+
+        const fireworks = [];
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            fireworks.push(new Firework(x, y));
+        }
+
+        function animateFireworks() {
+            // Clear canvas with a slight fade effect for trails
+            ctx.fillStyle = 'rgba(15, 15, 30, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Create random fireworks
+            if (Math.random() < 0.05) {
+                createFirework();
+            }
+
+            // Update and draw fireworks
+            fireworks.forEach((firework, index) => {
+                firework.update();
+                firework.draw();
+
+                // Remove finished fireworks
+                if (firework.isFinished()) {
+                    fireworks.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        // Start fireworks animation
+        animateFireworks();
+
+        // ===== KEPT: Confetti animation =====
+        const confettiContainer = document.getElementById('confetti-container');
+        const confettiColors = [ '#ff6b6b', '#4ecdc4', '#ffd166', '#ff9a76', '#a3de83' ];
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+
+            // Random properties
+            const size = Math.random() * 10 + 5;
+            const color = confettiColors[ Math.floor(Math.random() * confettiColors.length) ];
+            const posX = Math.random() * window.innerWidth;
+            const animationDuration = Math.random() * 3 + 2;
+
+            // Apply styles
+            confetti.style.width = `${size}px`;
+            confetti.style.height = `${size}px`;
+            confetti.style.backgroundColor = color;
+            confetti.style.left = `${posX}px`;
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+
+            // Add to container
+            confettiContainer.appendChild(confetti);
+
+            // Animate
+            const animation = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: animationDuration * 1000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+
+            // Remove after animation
+            animation.onfinish = () => {
+                confetti.remove();
+            };
+        }
+
+        // Create confetti at intervals
+        setInterval(createConfetti, 150);
+
+        // ===== KEPT: Scroll animations =====
+        function checkVisibility() {
+            const elements = document.querySelectorAll('.fade-in');
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+
+                    // Animate counters when about section is visible
+                    if (element.closest('#about')) {
+                        setTimeout(animateCounters, 300);
+                    }
+                }
+            });
+        }
+
+        // Initial check and scroll event listener
+        window.addEventListener('scroll', checkVisibility);
+        checkVisibility();
+       
+
+        // ===== KEPT: Create initial fireworks and confetti =====
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => createFirework(), i * 300);
+        }
+
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => createConfetti(), i * 100);
+        }
+    </script>
+</body>
+
+</html>
